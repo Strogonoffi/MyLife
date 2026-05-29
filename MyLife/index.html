@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Blog | MyLife</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrapper-principal">
+
+        <div class="container">
+            <nav class="menu">
+                <a href="#sobre">Sobre mim</a>
+                <a href="#">Jogos</a>
+                <a href="#">Cursos</a>
+                <a href="#">Galeria</a>
+            </nav>
+
+            <div class="conteudo">
+                <h1>Welcome to MyLife</h1>
+                <p>Aqui você vai conhecer um pouco sobre mim</p>
+            </div>
+        </div>
+
+        <div class="container-sobre" id="sobre">
+            
+            <div class="foto-perfil" onclick="abrirFoto()">
+                <div class="borda-neon">
+                    <img src="fb372006-9297-486f-b19d-430cd201824a.jfif" alt="Minha Foto">
+                </div>
+            </div>
+            
+            <div class="conteudo-sobre">
+                <div class="texto-sobre">
+                    <h2>Sobre Mim</h2>
+                    <p>Olá! Sou estudante e apaixonado por tecnologia e jogos. Em breve irie começar a desenvolver meu proprio jogo.</p>
+                    <p>Meus hobbies são: Cozinhar; Tirar foto de paisagem; Jogar e beber tereré; </p>
+                </div>
+
+                <div class="info-lista">
+                    <p><strong>Idade:</strong> 26</p>
+                    <p><strong>Altura:</strong> 1,71</p>
+                    <p><strong>Ensino:</strong> Superior em processo</p>
+                    <p><strong>Trabalho:</strong> Motorista</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="fotoModal" class="modal" onclick="fecharFoto()">
+        <span class="fechar-modal">&times;</span>
+        <img class="conteudo-modal" id="fotoExpandida" src="fb372006-9297-486f-b19d-430cd201824a.jfif" alt="Foto Expandida">
+    </div>
+
+    <script>
+        function abrirFoto() {
+            document.getElementById("fotoModal").style.display = "flex";
+        }
+
+        function fecharFoto() {
+            document.getElementById("fotoModal").style.display = "none";
+        }
+    </script>
+    
+</body>
+</html>

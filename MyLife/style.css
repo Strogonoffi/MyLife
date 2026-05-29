@@ -1,0 +1,285 @@
+/* ============================================================
+   CONFIGURAÇÕES GERAIS E EFEITO DE ROLAGEM
+   ============================================================ */
+html {
+    scroll-behavior: smooth;
+    /* Faz o clique no menu rolar suavemente */
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+
+    background-image: url(fundo.jpeg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Mantém o fundo estático ao rolar */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    box-sizing: border-box;
+}
+
+/* Alinha os retângulos de cima para baixo com um espaçamento entre eles */
+.wrapper-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    /* Distância entre o primeiro e o segundo retângulo */
+    width: 80%;
+    max-width: 900px;
+}
+
+/* ============================================================
+   PRIMEIRO RETÂNGULO: MENU E BOAS-VINDAS
+   ============================================================ */
+.container {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.menu {
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: #00bcd4;
+}
+
+.conteudo {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* ============================================================
+   SEGUNDO RETÂNGULO: SEÇÃO "SOBRE MIM"
+   ============================================================ */
+.container-sobre {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    padding: 35px;
+    box-sizing: border-box;
+
+    /* Posiciona a foto na esquerda e a área de conteúdo na direita */
+    display: flex;
+    align-items: flex-start;
+    gap: 35px;
+}
+
+/* Embrulho que divide o texto e a lista de informações */
+.conteudo-sobre {
+    display: flex;
+    flex: 1;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Bloco de Texto (Esquerda do conteúdo) */
+.texto-sobre {
+    flex: 1.5;
+}
+
+.texto-sobre h2 {
+    margin-top: 0;
+    /* Alinha o topo do título com o topo da foto */
+    color: #00bcd4;
+    font-size: 1.8rem;
+}
+
+.texto-sobre p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+/* Lista de Informações Verticais (Direita do conteúdo) */
+.info-lista {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 3px solid #00bcd4;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-lista p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.info-lista strong {
+    color: #00bcd4;
+}
+
+/* ============================================================
+   EFEITO EXCLUSIVO: BORDA NEON ANIMADA (ESQUERDA)
+   ============================================================ */
+.foto-perfil {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer; /* Transforma a seta do mouse na mãozinha de clique */
+}
+
+/* Caixa com overflow escondido para criar o recorte da borda */
+.borda-neon {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.3);
+    /* Brilho neon sutil no fundo */
+}
+
+/* Rastro de partículas/luz neon giratória */
+.borda-neon::before {
+    content: '';
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background-image: conic-gradient(transparent, transparent, transparent, #00bcd4);
+    animation: girarNeon 4s linear infinite;
+}
+
+/* Segunda luz para aumentar o brilho e criar profundidade */
+.borda-neon::after {
+    content: '';
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background-image: conic-gradient(transparent, transparent, transparent, #ff007f);
+    /* Toque neon roxo/rosa */
+    animation: girarNeon 4s linear infinite;
+    animation-delay: -2s;
+    /* Desencontra as duas luzes */
+}
+
+/* A Foto fica centralizada em cima das luzes que giram */
+.foto-perfil img {
+    position: absolute;
+    width: 142px;
+    /* Espaço exato para a borda neon aparecer nas laterais */
+    height: 142px;
+    border-radius: 10px;
+    object-fit: cover;
+    z-index: 2;
+    /* Fica acima dos efeitos */
+    background-color: #111;
+}
+
+/* Animação que faz a borda girar */
+@keyframes girarNeon {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================================
+   ESTILOS DO MECANISMO DE EXPANSÃO DA FOTO (MODAL)
+   ============================================================ */
+.modal {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    z-index: 1000; /* Fica por cima de absolutamente tudo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Fundo escurecido bem destacado */
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out; /* Mostra a lupa de diminuir ao passar o mouse no fundo */
+}
+
+.conteudo-modal {
+    max-width: 60%; /* Pega exatamente 60% da largura da tela */
+    max-height: 85vh; /* Evita que ela passe da altura da tela */
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0, 188, 212, 0.5); /* Brilho sutil em volta da expandida */
+    animation: zoomEfeito 0.3s ease; /* Animação suave abrindo */
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes zoomEfeito {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Ajuste para telas menores: em celulares 60% ficaria muito pequeno, então ela usa mais tela */
+@media (max-width: 768px) {
+    .conteudo-modal {
+        max-width: 85%;
+    }
+}
+
+/* ============================================================
+   RESPONSIVIDADE (Ajuste para Celulares)
+   ============================================================ */
+@media (max-width: 768px) {
+    .conteudo-sobre {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .info-lista {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 650px) {
+    .container-sobre {
+        flex-direction: column;
+        /* Joga o texto para baixo da foto */
+        align-items: center;
+        text-align: center;
+    }
+
+    .texto-sobre h2 {
+        margin-top: 15px;
+        /* Adiciona espaço entre a foto e o título no celular */
+    }
+}
